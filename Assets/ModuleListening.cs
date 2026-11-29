@@ -17,12 +17,13 @@ public class ModuleListening : MonoBehaviour
 
 	readonly string symbols = "!@%^(_|\\\'<";
 
-	public AudioClip[] Twenty1, Forty2And501 , AMistake,
+	public AudioClip[] Twenty1, Forty2And501,
+		AMistake,
 		Bartending, Battleship, BenedictCumberbatch, BlackHole, Blockbusters, BobBarks, BootTooBig, BritishSlang, BrokenButtons, BurglarAlarm, ButtonGrid,
 		CheapCheckout, ChordQualities, ChristmasPresents, ColoredKeys, ColoredSquares, CookieJars, Creation, CrystalMaze, Cube,
 		DoubleExpert, DoubleOh,
-		EncryptedEquations, EuropeanTravel,
-		FastMath, ForgetEnigma, ForgetMeNow, FreeParking, Friendship,
+		EncryptedEquations, 
+		ForgetMeNow, FreeParking, Friendship,
 		GadgetronVendor, GraffitiNumbers, Gridlock, GuitarChords,
 		Hexamaze, HiddenColors, Hieroglyphics, Hogwarts, Hypercube,
 		Instructions,
@@ -30,13 +31,13 @@ public class ModuleListening : MonoBehaviour
 		Kudosudoku,
 		Labyrinth, Laundry, LEDMath, Lightspeed, LondonUnderground, LuckyDice,
 		Maintenance, Mazematics, MegaMan2, Minesweeper, MortalKombat,
-		Necronomicon, Neutralization, Nonograms, NumberCipher, NumberNimbleness,
-		OnlyConnect,
-		Painting, PartialDerivatives, PerspectivePegs, Poetry,
+		Necronomicon, Neutralization, Nonograms, NumberCipher,
+		OnlyConnect, Organization,
+		Painting, PartialDerivatives, PerspectivePegs, Poetry, PointOfOrder,
 		QuizzBuzz, Qwirkle,
-		Rhythms, RPSLS,
-		SchlagDenBomb, SevenDeadlySins, ShapesAndBombs, SillySlots, SimonSamples, SimonSelects, SimonSends, SimonSimons, SimonSings, SimonStores, SimonsStages, Sink, SonicTheHedgehog, Souvenir, Sphere, StreetFighter, Sun, Swan, Synchronization,
-		Tangrams, TashaSqueals, Tennis, TurtleRobot,
+		Rhythms, RomanArt, RPSLS,
+		SchlagDenBomb, SevenDeadlySins, ShapesAndBombs, SillySlots, SimonSamples, SimonSelects, SimonSends, SimonSimons, SimonSings, SimonStores, SimonsStages, Sink, Snooker, SonicTheHedgehog, Souvenir, Sphere, StreetFighter, Sun, Swan, Synchronization,
+		Tangrams, TashaSqueals, Tennis, ToonEnough, TurtleRobot,
 		UnfairCipher,
 		Valves, VisualImpairment,
 		WasteManagement, Wavetapping, Wire, WordSearch,
@@ -49,44 +50,89 @@ public class ModuleListening : MonoBehaviour
 	public AudioSource sound;
 	AudioClip[][] audioLibrary;
 	string[] moduleNames = {
-		"A Mistake", "Bartending", "Battleship", "Benedict Cumberbatch", "Black Hole", "Blockbusters", "Bob Barks", "Boot Too Big", "British Slang", "Broken Buttons",
-		"Burglar Alarm", "Cheap Checkout", "Chord Qualities", "Christmas Presents", "Colored Keys", "Colored Squares","Cookie Jars", "Creation", "The Crystal Maze", "The Cube",
-		"Double Expert", "Double-Oh", "Encrypted Equations", "European Travel","Fast Math", "Forget Enigma", "Forget Me Now", "Free Parking", "Friendship", "Gadgetron Vendor",
-		"Graffiti Numbers", "Gridlock", "Guitar Chords", "Hexamaze", "Hidden Colors", "Hieroglyphics", "Hogwarts", "The Hypercube", "Instructions", "The Jack-O’-Lantern",
-		"The Jewel Vault", "Kudosudoku", "The Labyrinth", "Laundry", "LED Math", "Lightspeed", "The London Underground", "Lucky Dice", "Maintenance", "Mazematics",
+		"A Mistake",
+		"Bartending", "Battleship", "Benedict Cumberbatch", "Black Hole", "Blockbusters", "Bob Barks", "Boot Too Big", "British Slang", "Broken Buttons", "Burglar Alarm", "Button Grid",
+		"Cheap Checkout", "Chord Qualities", "Christmas Presents", "Colored Keys", "Colored Squares","Cookie Jars", "Creation", "The Crystal Maze", "The Cube",
+		"Double Expert", "Double-Oh",
+		"Encrypted Equations",
+		"Forget Me Now", "Free Parking", "Friendship",
+		"Gadgetron Vendor", "Graffiti Numbers", "Gridlock", "Guitar Chords",
+		"Hexamaze", "Hidden Colors", "Hieroglyphics", "Hogwarts", "The Hypercube",
+		"Instructions",
+		"The Jack-O’-Lantern", "The Jewel Vault",
+		"Kudosudoku",
+		"The Labyrinth", "Laundry", "LED Math", "Lightspeed", "The London Underground", "Lucky Dice",
+		"Maintenance", "Mazematics", "Mega Man 2", "Minesweeper", "Mortal Kombat",
 
-		"Mega Man 2", "Minesweeper", "Mortal Kombat", "The Necronomicon", "Neutralization", "The Number Cipher", "Number Nimbleness", "Only Connect", "Painting", "Partial Derivatives",
-		"Perspective Pegs", "Poetry", "Quiz Buzz", "Qwirkle", "Rhythms", "Rock-Paper-Scissors-L.-Sp.", "Schlag den Bomb", "Seven Deadly Sins", "Shapes and Bombs", "Silly Slots", "Simon Samples",
-		"Simon Selects", "Simon Sends", "Simon Simons", "Simon Sings", "Simon Stores", "Simon's Stages", "Sink","Sonic The Hedgehog", "Souvenir", "The Sphere",
-		"Street Fighter", "The Sun", "The Swan", "Synchronization", "Tangrams", "Tasha Squeals", "Tennis", "Turtle Robot", "Unfair Cipher",
-		"Valves", "Visual Impairment", "Waste Management","Wavetapping", "The Wire", "Word Search", "X-Ray", "X01", "Yahtzee", "Zoni",
+		"The Necronomicon", "Neutralization", "The Number Cipher", "Number Nimbleness",
+		"Only Connect", "Organization",
+		"Painting", "Partial Derivatives", "Perspective Pegs", "Poetry", "Point of Order",
+		"Quiz Buzz", "Qwirkle",
+		"Rhythms", "Rock-Paper-Scissors-L.-Sp.", "Roman Art",
+		"Schlag den Bomb", "Seven Deadly Sins", "Shapes and Bombs", "Silly Slots", "Simon Samples", "Simon Selects", "Simon Sends", "Simon Simons", "Simon Sings", "Simon Stores", "Simon's Stages", "Sink", "Snooker", "Sonic The Hedgehog", "Souvenir", "The Sphere", "Street Fighter", "The Sun", "The Swan", "Synchronization",
+		"Tangrams", "Tasha Squeals", "Tennis", "Turtle Robot",
+		"Unfair Cipher",
+		"Valves", "Visual Impairment",
+		"Waste Management","Wavetapping", "The Wire", "Word Search",
+		"X-Ray", "X01",
+		"Zoni",
 	};
 	string[] moduleIds = {
-		"MistakeModule", "BartendingModule", "BattleshipModule", "benedictCumberbatch", "BlackHoleModule", "blockbusters", "ksmBobBarks", "bootTooBig", "britishSlang", "BrokenButtonsModule",
-		"burglarAlarm", "CheapCheckoutModule", "ChordQualities", "christmasPresents", "lgndColoredKeys", "ColoredSquaresModule", "cookieJars", "CreationModule", "crystalMaze", "cube",
-		"doubleExpert", "DoubleOhModule", "EncryptedEquationsModule", "europeanTravel", "fastMath", "forgetEnigma", "ForgetMeNow", "freeParking", "FriendshipModule", "lgndGadgetronVendor",
-		"graffitiNumbers", "GridlockModule", "guitarChords", "HexamazeModule", "lgndHiddenColors", "hieroglyphics", "HogwartsModule", "TheHypercubeModule", "instructions", "jackOLantern",
-		"jewelVault", "KudosudokuModule", "labyrinth", "Laundry", "lgndLEDMath", "lightspeed", "londonUnderground", "luckyDice", "maintenance", "mazematics",
-
-		"megaMan2", "MinesweeperModule", "mortalKombat", "necronomicon", "neutralization", "numberCipher", "numberNimbleness", "OnlyConnectModule", "Painting", "partialDerivatives",
-		"spwizPerspectivePegs", "poetry", "quizBuzz", "qwirkle", "MusicRhythms", "RockPaperScissorsLizardSpockModule", "qSchlagDenBomb", "sevenDeadlySins", "ShapesBombs", "SillySlots", "simonSamples",
-		"simonSelectsModule", "SimonSendsModule"," simonSimons", "SimonSingsModule", "simonStores", "simonsStages", "Sink", "sonic", "SouvenirModule", "sphere",
-		"streetFighter", "sun", "theSwan", "SynchronizationModule", "Tangrams", "tashaSqueals", "TennisModule", "turtleRobot", "unfairCipher",
-		"valves", "visual_impairment", "wastemanagement", "Wavetapping", "wire", "WordSearchModule", "XRayModule", "X01", "YahtzeeModule", "lgndZoni",
+		"MistakeModule",
+		"BartendingModule", "BattleshipModule", "benedictCumberbatch", "BlackHoleModule", "blockbusters", "ksmBobBarks", "bootTooBig", "britishSlang", "BrokenButtonsModule", "burglarAlarm", "buttonGrid",
+		"CheapCheckoutModule", "ChordQualities", "christmasPresents", "lgndColoredKeys", "ColoredSquaresModule", "cookieJars", "CreationModule", "crystalMaze", "cube",
+		"doubleExpert", "DoubleOhModule",
+		"EncryptedEquationsModule",
+		"freeParking", "FriendshipModule",
+		"lgndGadgetronVendor", "graffitiNumbers", "GridlockModule", "guitarChords",
+		"HexamazeModule", "lgndHiddenColors", "hieroglyphics", "HogwartsModule", "TheHypercubeModule",
+		"instructions",
+		"jackOLantern", "jewelVault",
+		"KudosudokuModule",
+		"labyrinth", "Laundry", "lgndLEDMath", "lightspeed", "londonUnderground", "luckyDice",
+		"maintenance", "mazematics", "megaMan2", "MinesweeperModule", "mortalKombat",
+		
+		"necronomicon", "neutralization", "numberCipher", "numberNimbleness",
+		"OnlyConnectModule", "organizationModule",
+		"Painting", "partialDerivatives", "spwizPerspectivePegs", "poetry", "PointOfOrderModule",
+		"quizBuzz", "qwirkle",
+		"MusicRhythms", "RockPaperScissorsLizardSpockModule", "romanArtModule",
+		"qSchlagDenBomb", "sevenDeadlySins", "ShapesBombs", "SillySlots", "simonSamples","simonSelectsModule", "SimonSendsModule"," simonSimons", "SimonSingsModule", "simonStores", "simonsStages", "Sink", "snooker", "sonic", "SouvenirModule", "sphere", "streetFighter", "sun", "theSwan", "SynchronizationModule",
+		"Tangrams", "tashaSqueals", "TennisModule", "toonEnough", "turtleRobot",
+		"unfairCipher",
+		"valves", "visual_impairment",
+		"wastemanagement", "Wavetapping", "wire", "WordSearchModule",
+		"XRayModule", "X01",
+		"lgndZoni",
 	};
 	string[] moduleCodesAll = new string[]
 		{
-			"_|\\!(", "^\\^|<", "(!(%(", "|(@^%", "'%<|^", "@(!(_", "%@|'^", "<|!^\\", "|^@_(", "!|(|_",
-			"_@<(<", "\\(!<%", "(\\^%^" ,"_(@<^", "!@^(!", "%<|((", "(\\!_%", "<<%%(", "''|(^", "|@|'^",
-			"!@_^!", "_<'\\'", "|!(|\\", "%!^|(", "_<_!%", "!@!^_", "%^!^^", "^!<\\\\", "<''\\(", "(_%!|",
-			"\\_@<%", "%\\'(\\", "<!'|!", "'(^<!", "_'%\\!", "!'%!(", "^(%|\\", "^!!(\\", "!^<%(", "'@\\\\|",
-			"|(@'^", "_|%<|", "_<_|_", "@('('", "@\\!^_", "'_!^'", "@%<'_", "|<(\\@", "|'||<", "'(!%'",
-			
-			"!(\\(_", "'(%@_", "|''\\|", "%\\\\<!", "(^_<!", "(!^'\\", "@'!^^", "|(<@_", "^!(!'", "''!%^",
-			"@^@|_", "!@|!!", "'_!%^", "^^^@(", "<|!%%", "!\\((<", "|''%\\", "('\\!'", "^@@(^", "^__(_",
-			"(_%@!", "^%@!<", "@<___", "|(@@!", "_|^||", "!^@'_", "'!_(%","!<|@!", "^|<!^", "^<<!%",
-			"@(\\\\\\", "^\\|^^", "^<!|%", "'!@@|", "%@_(@","!<!_<", "<|@(<", "\\(!!(", "|^<<_", "_@''_",
-			"_|_!!", "!_\\!|", "<_<^!", "_!<^(", "%^|_!", "''!'!", "'^_'\\", "!'<\\|", "!(%|(", "%(%(_",
+			"_|\\!(", // A
+			"^\\^|<", "(!(%(", "|(@^%", "'%<|^", "@(!(_", "%@|'^", "<|!^\\", "|^@_(", "!|(|_", "_@<(<", "%!^|(", // B
+			"\\(!<%", "(\\^%^" ,"_(@<^", "!@^(!", "%<|((", "(\\!_%", "<<%%(", "''|(^", "|@|'^", // C
+			"!@_^!","_<'\\'", // D
+			"|!(|\\", // E
+			"%^!^^", "<''\\(", // F
+			"(_%!|", "\\_@<%", "%\\'(\\", "<!'|!", // G
+			"'(^<!", "_'%\\!", "!'%!(", "^(%|\\", "^!!(\\", // H
+			"!^<%(", // I
+			"'@\\\\|", "|(@'^", // J
+			"_|%<|", // K
+			"_<_|_", "@('('", "@\\!^_", "'_!^'", "@%<'_", "|<(\\@", // L
+			"|'||<", "'(!%'", "!(\\(_", "'(%@_", "|''\\|", // M
+
+			"%\\\\<!", "(^_<!", "(!^'\\", //N
+			"|(<@_", "_<_!%", // O
+			"^!(!'", "''!%^", "@^@|_", "!@|!!", "!@!^_", // P
+			"'_!%^", "^^^@(", // Q
+			"<|!%%", "!\\((<", "^!<\\\\", // R
+			"|''%\\", "('\\!'", "^@@(^", "^__(_", "(_%@!", "^%@!<", "@<___", "|(@@!", "_|^||", "!^@'_", "'!_(%","!<|@!", "@'!^^", "^|<!^", "^<<!%", "@(\\\\\\", "^\\|^^", "^<!|%", "'!@@|", "%@_(@", // S
+			"!<!_<", "<|@(<", "\\(!!(", "!(%|(", "|^<<_", // T
+			"_@''_", // U
+			"_|_!!", "!_\\!|", // V
+			"<_<^!", "_!<^(", "%^|_!", "''!'!", // W
+			"'^_'\\", "!'<\\|", // X
+			"%(%(_", // Z
 		};
 
 	string[] royalFlushModNames = { "Benedict Cumberbatch", "Blockbusters", "British Slang", "Christmas Presents", "The Crystal Maze", "The Cube", "European Travel", "Free Parking", "Graffiti Numbers", "Guitar Chords", "Hieroglyphics", "The Jack-O'-Lantern", "The Jewel Vault", "The Labyrinth", "Lightspeed", "The London Underground", "Maintenance", "Mortal Kombat", "The Number Cipher", "Simon's Stages", "Sonic the Hedgehog", "The Sphere", "Street Fighter", "The Sun", "The Swan", "The Wire" };
@@ -125,7 +171,7 @@ public class ModuleListening : MonoBehaviour
 
 	List<int> orderSubmit = new List<int>();
 
-	bool hardModeEnabled = false, interactable = true, canEnterHardMode = true, canTPEnterHardMode;
+	bool hardModeEnabled = false, interactable = true, canEnterHardMode = true, canTPEnterHardMode, moduleDebugCodes;
 	ModuleListeningSettings localSettings = new ModuleListeningSettings();
 	int PPAValue;
 	List<int> input = new List<int>();
@@ -149,6 +195,7 @@ public class ModuleListening : MonoBehaviour
 			canTPEnterHardMode = true;
 			PPAValue = 5;
 		}
+
 	}
 
 	void PressPlay(int btn)
@@ -229,6 +276,8 @@ public class ModuleListening : MonoBehaviour
 		float scale = transform.lossyScale.x;
 		lightTransform.range *= scale;
 		LoadAudioLibrary();
+		if (moduleDebugCodes)
+			LogDebugCode();
 		SetUpButtons();
 		if (hardModeEnabled) {
 			CalcModifications();
@@ -246,24 +295,24 @@ public class ModuleListening : MonoBehaviour
 		if (audioLibrary != null) return;
 		audioLibrary = new AudioClip[][] {
 			AMistake,
-			Bartending, Battleship, BenedictCumberbatch, BlackHole, Blockbusters, BobBarks, BootTooBig, BritishSlang, BrokenButtons, BurglarAlarm,
+			Bartending, Battleship, BenedictCumberbatch, BlackHole, Blockbusters, BobBarks, BootTooBig, BritishSlang, BrokenButtons, BurglarAlarm, ButtonGrid,
 			CheapCheckout, ChordQualities, ChristmasPresents, ColoredKeys, ColoredSquares, CookieJars, Creation, CrystalMaze, Cube,
 			DoubleExpert, DoubleOh,
-			EncryptedEquations, EuropeanTravel,
-			FastMath, ForgetEnigma, ForgetMeNow, FreeParking, Friendship,
+			EncryptedEquations, 
+			ForgetMeNow, FreeParking, Friendship,
 			GadgetronVendor, GraffitiNumbers, Gridlock, GuitarChords,
 			Hexamaze, HiddenColors, Hieroglyphics, Hogwarts, Hypercube,
 			Instructions, JackOLantern, JewelVault,
 			Kudosudoku,
 			Labyrinth, Laundry, LEDMath, Lightspeed, LondonUnderground, LuckyDice,
 			Maintenance, Mazematics, MegaMan2, Minesweeper, MortalKombat,
-			Necronomicon, Neutralization, NumberCipher, NumberNimbleness,
-			OnlyConnect,
-			Painting, PartialDerivatives, PerspectivePegs, Poetry,
+			Necronomicon, Neutralization, NumberCipher, 
+			OnlyConnect, Organization,
+			Painting, PartialDerivatives, PerspectivePegs, Poetry, PointOfOrder,
 			QuizzBuzz, Qwirkle,
-			Rhythms, RPSLS,
+			Rhythms, RomanArt, RPSLS,
 			SchlagDenBomb, SevenDeadlySins, ShapesAndBombs, SillySlots, SimonSamples, SimonSelects, SimonSends, SimonSimons, SimonSings, SimonStores, SimonsStages, Sink, SonicTheHedgehog, Souvenir, Sphere, StreetFighter, Sun, Swan, Synchronization,
-			Tangrams, TashaSqueals, Tennis, TurtleRobot,
+			Tangrams, TashaSqueals, Tennis, ToonEnough, TurtleRobot,
 			UnfairCipher,
 			Valves, VisualImpairment,
 			WasteManagement, Wavetapping, Wire, WordSearch,
@@ -271,10 +320,15 @@ public class ModuleListening : MonoBehaviour
 			Yahtzee,
 			Zoni,
 		};
-
-
 	}
-	
+	void LogDebugCode()
+    {
+		var maxCntDebugBatch = Mathf.Min(moduleIds.Length, moduleCodesAll.Length, moduleNames.Length);
+		for (var x = 0; x < maxCntDebugBatch; x++)
+			Debug.LogFormat("<Module Listening #{0}> {1} ({2}): {3}.", moduleId, moduleNames[x], moduleIds[x], moduleCodesAll[x]);
+	}
+
+
 	void SetUpButtons()
 	{
 		btnColors = Enumerable.Range(0, 4).OrderBy(x => x = rnd.Range(int.MinValue, int.MaxValue)).ToArray();
@@ -306,9 +360,9 @@ public class ModuleListening : MonoBehaviour
 			Debug.LogFormat("[Module Listening #{0}] The code from the {1} button{3} is [ {2} ].", moduleId, buttonColors[btnColors[i]], moduleCodesAll[r].ToCharArray().Join(), hardModeEnabled ? " before modification" : "");
 		}
 	}
-
-	//Hard Mode Only
-	void CalcModifications()
+    #region HardModeCalcs
+    //Hard Mode Only
+    void CalcModifications()
 	{
 		for(int i = 0; i < codeStrings.Length; i++)
 		{
@@ -601,8 +655,8 @@ public class ModuleListening : MonoBehaviour
 			codeStrings[i] = codeModified;
 		}
 	}
-
-	void CalcSubmission()
+    #endregion
+    void CalcSubmission()
 	{
 		List<int> unused = new List<int>(btnColors);
 		List<string> submitList = new List<string>();
@@ -727,6 +781,7 @@ public class ModuleListening : MonoBehaviour
 	public class ModuleListeningSettings
 	{
 		public bool useOldModListening = true;
+		public bool debugModuleCodes = false;
 		public bool enableHardMode = false;
 		public bool noTPHardMode = false;
 		public int TPRewardBonus = 5;
